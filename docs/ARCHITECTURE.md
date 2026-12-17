@@ -1,30 +1,32 @@
 # Architecture
 
-## Purpose
+`ktor-feature-flags` is a Ktor service plus a client SDK around one pure evaluation core.
 
-`io.github.trysac:ktor-feature-flags` is a small, dependency-free Kotlin library: Ktor feature-flag service with segment rules, gradual percentage rollout, a client SDK and change audit
+## Modules
 
-## Shape
-
-```text
-caller code --> package io.github.trysac.ktor_feature_flags (src/main/kotlin)
-                    |
-                    +-- objects and top-level functions that are pure; no I/O, no global mutable state
-                    +-- internal or private helpers (optional)
-```
-
-- **Public API**: every public declaration of the package. `internal` and `private` declarations
-  may change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`. The library never prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/Check.java` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
+| Path | Content |
+|---|---|
+| `Flag.kt` | `Flag`, `Rule`, `RuleType`, `EvaluationContext`. |
+| `Evaluator.kt` | Pure rule matching and the stable percentage rollout. |
+| `FlagStore.kt` | Thread-safe in-memory store with a capped audit log. |
+| `FlagJson.kt` | JSON (de)serialisation of flags, rules, audit entries and errors. |
+| `FlagRoutes.kt` | The Ktor REST API (`flagService` / `flagRoutes`). |
+| `FlagClient.kt` | The client SDK: fetch once, cache, evaluate locally. |
+| `FlagServiceException.kt` | The typed errors with machine-readable codes. |
 
 ## Decisions
 
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- **Rollout hash**: FNV-1a 64-bit over `"$flagKey:$userId"`, bucket = hash mod 100. No dependency,
+  fast, and stable per user and flag.
+- **Rule precedence**: a disabled flag is off for everyone; otherwise any matching rule wins and
+  only users matched by no rule fall through to the percentage rollout.
+- **Caps**: the store rejects new flags at `maxFlags` (`StoreLimitException`) and evicts the oldest
+  audit entry at `maxAuditEntries`; flag keys, rule names, values, lists and rule counts have
+  fixed limits, and the rollout inputs are length-capped.
+- **Audit**: every create and update appends an immutable entry with the injected clock's timestamp
+  and the full resulting flag.
+- **Client cache**: the SDK evaluates only what it cached at the last `refresh()`; unknown flags
+  are off, and consistency is eventual until the next refresh.
+- **Errors**: one base `FlagServiceException` (an `IllegalArgumentException` subclass) with a
+  stable `code`; the REST layer maps `flag_not_found` to 404, `invalid_flag` to 400 and
+  `store_limit` to 507.
