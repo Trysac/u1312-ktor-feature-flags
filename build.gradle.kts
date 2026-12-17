@@ -50,6 +50,14 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("net.jqwik:jqwik:1.10.2")
+    implementation("io.ktor:ktor-server-core:3.6.2")
+    implementation("io.ktor:ktor-server-cio:3.6.2")
+    implementation("io.ktor:ktor-server-content-negotiation:3.6.2")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.2")
+    implementation("io.ktor:ktor-client-core:3.6.2")
+    implementation("io.ktor:ktor-client-cio:3.6.2")
+    implementation("io.ktor:ktor-client-content-negotiation:3.6.2")
+    testImplementation("io.ktor:ktor-server-test-host:3.6.2")
 }
 
 // CI-only conformance tier: tests tagged @Tag("conformance") run only when FABRICA_CI=1 (the CI
