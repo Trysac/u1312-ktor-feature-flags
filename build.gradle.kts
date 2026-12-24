@@ -7,8 +7,8 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    id("com.diffplug.spotless") version "8.11.0"
+    kotlin("jvm") version "2.5.0"
+    id("com.diffplug.spotless") version "8.12.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
@@ -50,14 +50,14 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("net.jqwik:jqwik:1.10.2")
-    implementation("io.ktor:ktor-server-core:3.6.2")
-    implementation("io.ktor:ktor-server-cio:3.6.2")
-    implementation("io.ktor:ktor-server-content-negotiation:3.6.2")
-    implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.2")
-    implementation("io.ktor:ktor-client-core:3.6.2")
-    implementation("io.ktor:ktor-client-cio:3.6.2")
-    implementation("io.ktor:ktor-client-content-negotiation:3.6.2")
-    testImplementation("io.ktor:ktor-server-test-host:3.6.2")
+    implementation("io.ktor:ktor-server-core:3.6.3")
+    implementation("io.ktor:ktor-server-cio:3.6.3")
+    implementation("io.ktor:ktor-server-content-negotiation:3.6.3")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.3")
+    implementation("io.ktor:ktor-client-core:3.6.3")
+    implementation("io.ktor:ktor-client-cio:3.6.3")
+    implementation("io.ktor:ktor-client-content-negotiation:3.6.3")
+    testImplementation("io.ktor:ktor-server-test-host:3.6.3")
 }
 
 // CI-only conformance tier: tests tagged @Tag("conformance") run only when FABRICA_CI=1 (the CI
