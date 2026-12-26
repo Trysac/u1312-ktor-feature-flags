@@ -17,8 +17,6 @@ Tests live in `src/test/kotlin/io/github/trysac/ktor_feature_flags/`.
 - `FlagStoreTest.kt` covers create, read, list and audit; update audit entries; unknown flags; duplicate creates; key changes; update of a missing flag; validation limits for keys, rollout percentages, rule counts, rule names, values and in-list sizes; the store cap; audit eviction at the cap; and constructor cap validation.
 - `RolloutPropertiesTest.kt` uses jqwik properties to check that buckets are stable and in range and that evaluation is deterministic for generated flag keys, user ids, enabled values and percentages.
 - `ServerApiTest.kt` runs the REST API on the Ktor test host: create, read, update, list and audit; 404 with `flag_not_found` for an unknown flag; and 400 for duplicate creates, malformed bodies and wrong field types.
-- `TextPropertiesTest.kt` uses jqwik properties to check that normalizing non-blank input twice changes nothing and that the output has no surrounding whitespace.
-- `TextTest.kt` uses parameterized JUnit 5 tests to check trimming and lower-casing, and blank-input rejection with `BlankInputException`.
 
 ## Policy
 

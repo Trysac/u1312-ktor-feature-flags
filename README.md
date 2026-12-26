@@ -12,7 +12,13 @@ Ktor feature-flag service with segment rules, gradual percentage rollout, a smal
 
 ## Install
 
+The artifact is not on Maven Central yet. Clone the repository next to your project and include its build:
+
 ```kotlin
+// settings.gradle.kts
+includeBuild("../u1312-ktor-feature-flags")
+
+// build.gradle.kts
 dependencies {
     implementation("io.github.trysac:ktor-feature-flags:0.1.0")
 }
@@ -54,7 +60,7 @@ Malformed request bodies also return 400 with `code: invalid_flag`. Unknown JSON
 - `FlagStore(maxFlags = 1_000, maxAuditEntries = 1_000, clock = { System.currentTimeMillis() })` is thread-safe. Both caps must be within 1..100_000. `create`, `update`, `get`, `list` and `audit` throw `InvalidFlagException` (`invalid_flag`), `FlagNotFoundException` (`flag_not_found`) or `StoreLimitException` (`store_limit`) as documented in the code.
 - Flag keys match `[A-Za-z0-9._-]{1,128}`. Rule attributes and segment names match `[A-Za-z0-9._-]{1,64}`. Rule values are at most 256 characters. An in-list rule has 1..100 values; a flag has at most 20 rules; `rolloutPercent` is 0..100.
 - `FlagClient(client, baseUrl = "")` exposes `refresh()`, `cachedFlags()` and `isEnabled(key, context)`. `isEnabled` performs no I/O and returns false for a flag not in the cache.
-- `FlagJson` serialises and parses the REST wire format; `rolloutPercent` defaults to 100 and `rules` defaults to an empty list when omitted. `Text.normalize` trims and lower-cases input and throws `BlankInputException` with message `input is blank` for blank input.
+- `FlagJson` serialises and parses the REST wire format; `rolloutPercent` defaults to 100 and `rules` defaults to an empty list when omitted.
 
 ## How to verify
 
